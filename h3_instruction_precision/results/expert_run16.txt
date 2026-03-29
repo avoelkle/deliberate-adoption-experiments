@@ -1,0 +1,37 @@
+## Summary
+
+I've completed a comprehensive analysis of your panel dataset to estimate the causal effect of X on Y using instrumental variables. Here are the key findings:
+
+### **Main Results**
+
+1. **Naive OLS Estimate: 0.9068** (SE: 0.0125, p < 0.001)
+   - Baseline association between X and Y
+   - **Severely upward biased** due to endogeneity
+
+2. **Instrument Strength: F-statistic = 1597.73**
+   - Z is a **strong instrument** (F >> 10)
+   - Weak instrument bias is not a concern
+
+3. **2SLS Causal Estimate: 0.4863** (SE: 0.0348, p < 0.001)
+   - **Preferred estimate** of the causal effect
+   - One unit increase in X causes a 0.486 unit increase in Y
+
+4. **Endogeneity Bias**
+   - OLS overestimates the true effect by **0.421 units (86.5%)**
+   - Hausman test strongly rejects exogeneity (p < 0.001)
+   - Positive bias indicates X is correlated with omitted confounders that also increase Y
+
+### **Interpretation**
+
+The large discrepancy between OLS and 2SLS reveals that firms with higher treatment X also have unobserved characteristics (e.g., better management, higher capability, more resources) that independently boost outcomes Y. The 2SLS estimate corrects for this by using only variation in X driven by the instrument Z, which is (by assumption) uncorrelated with these omitted factors.
+
+### **Critical Caveat: Exclusion Restriction**
+
+The 2SLS estimate is only causally interpretable if Z affects Y **exclusively through** X. This assumption:
+- ✓ Is **untestable** from the data alone
+- Requires economic/theoretical justification
+- Would bias IV estimates if violated
+
+**Recommendation**: Carefully examine what Z represents economically and whether it's plausible that Z has no direct effect on Y beyond its influence on X.
+
+All analysis code has been executed on your full dataset of 5,000 observations across 500 firms.

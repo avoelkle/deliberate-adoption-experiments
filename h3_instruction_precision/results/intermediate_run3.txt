@@ -1,0 +1,41 @@
+Perfect! The analysis has been completed successfully. Here's a summary of the key findings:
+
+## Summary of Results
+
+### **Recommended Model: Two-Way Fixed Effects**
+
+**Key Coefficient Estimates:**
+
+1. **Effect of X on Y:**
+   - **Coefficient: 0.7878** (SE = 0.0136)
+   - **Highly significant** (p < 0.0001, t = 57.73)
+   - **95% CI: [0.7611, 0.8146]**
+   - **Interpretation:** A one-unit increase in X is associated with a 0.79 unit increase in Y, holding Z constant and controlling for both firm-specific and time-specific effects.
+
+2. **Effect of Z on Y:**
+   - **Coefficient: -0.2368** (SE = 0.0201)
+   - **Highly significant** (p < 0.0001, t = -11.77)
+   - **95% CI: [-0.2762, -0.1974]**
+   - **Interpretation:** A one-unit increase in Z is associated with a 0.24 unit decrease in Y, holding X constant and controlling for both firm-specific and time-specific effects.
+
+### **Model Fit:**
+- **Within R²: 0.47** - The model explains 47% of the within-firm variation in Y
+- **Overall R²: 0.52** - The model explains 52% of the total variation in Y
+- **F-statistic: 1821.7** (p < 0.0001) - Model is highly significant overall
+
+### **Why Two-Way Fixed Effects?**
+
+The analysis includes four model specifications:
+
+1. **Pooled OLS**: Ignores panel structure (X coefficient = 1.04)
+2. **Fixed Effects**: Controls for firm-specific effects (X coefficient = 0.79)
+3. **Two-Way Fixed Effects**: Controls for both firm AND time effects (X coefficient = 0.79)
+4. **Random Effects**: Assumes random firm effects (X coefficient = 0.90)
+
+The **two-way fixed effects model** is recommended because:
+- It controls for **time-invariant firm characteristics** (e.g., firm culture, management quality)
+- It controls for **common time shocks** affecting all firms (e.g., macroeconomic conditions, regulatory changes)
+- Standard errors are **clustered at the firm level** to account for serial correlation within firms
+- The F-test for poolability is highly significant (p < 0.0001), rejecting the pooled model
+
+The data shows a balanced panel with 500 firms observed over 10 years (2010-2019), with strong positive correlation between X and Y (0.72) and moderate correlation between Z and Y (0.19).

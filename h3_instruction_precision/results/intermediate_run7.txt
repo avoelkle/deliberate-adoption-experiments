@@ -1,0 +1,22 @@
+The analysis script will perform comprehensive panel data regression including:
+
+1. **Fixed Effects Model** - Controls for firm-specific time-invariant heterogeneity
+2. **Two-way Fixed Effects** - Controls for both firm and time effects
+3. **Random Effects Model** - For comparison
+4. **Models with/without control variable Z**
+5. **Clustered standard errors** at the firm level to account for serial correlation
+
+The script will report:
+- Coefficient estimates for X
+- Standard errors (clustered at firm level)
+- p-values and significance tests
+- R-squared values
+- Hausman test results (to choose between FE and RE)
+
+**Why these models matter for panel data:**
+- **Pooled OLS** ignores the panel structure and likely produces biased estimates
+- **Fixed Effects** removes bias from time-invariant firm characteristics (e.g., firm culture, location)
+- **Two-way FE** also accounts for common time shocks (e.g., macroeconomic conditions, regulatory changes)
+- **Clustered SEs** are crucial because observations within the same firm are likely correlated over time
+
+The preferred specification for most panel applications is typically the **two-way fixed effects model with clustered standard errors**, as it provides the most robust control for confounding factors in panel data.

@@ -1,0 +1,36 @@
+Perfect! The analysis has been completed successfully. Here's a summary of the key findings:
+
+## **Results Summary**
+
+### **Main Findings (Two-Way Fixed Effects Model - Recommended)**
+
+**Coefficient Estimates:**
+- **X → Y: 0.7878*** (SE = 0.0136, p < 0.001)**
+  - A one-unit increase in X is associated with a 0.79-unit increase in Y
+  - Highly statistically significant (t-stat = 57.73)
+
+- **Z → Y: -0.2368*** (SE = 0.0201, p < 0.001)**
+  - A one-unit increase in Z is associated with a 0.24-unit decrease in Y
+  - Also highly statistically significant (t-stat = -11.77)
+
+### **Model Comparison Insights**
+
+The analysis reveals important differences across models:
+
+1. **Pooled OLS** shows X coefficient = 1.04, which is **24% higher** than the fixed effects estimates
+2. **Fixed Effects models** (both firm FE and two-way FE) show X coefficient ≈ 0.79
+3. This difference suggests **significant omitted variable bias** in the pooled model, indicating that firm-specific characteristics are correlated with X
+
+### **Key Interpretation Points**
+
+1. **Fixed Effects are Necessary**: The F-test for poolability (p < 0.001) strongly rejects pooled OLS, confirming that firm fixed effects are needed
+
+2. **Time Effects**: The two-way FE model (including year fixed effects) produces nearly identical results to firm FE alone, suggesting time trends are not a major concern in this dataset
+
+3. **Robust Inference**: Standard errors are clustered at the firm level to account for within-firm correlation over time
+
+4. **Model Fit**: Within R-squared of 47% indicates the model explains nearly half of the variation in Y after controlling for firm and time fixed effects
+
+### **Bottom Line**
+
+The **two-way fixed effects model** is the most appropriate specification for this panel data. The estimated effect of X on Y is **0.79** with very high statistical significance, after controlling for both time-invariant firm characteristics and common time trends.

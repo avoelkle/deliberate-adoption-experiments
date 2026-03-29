@@ -1,0 +1,47 @@
+Perfect! The analysis has been completed successfully. Let me summarize the key results:
+
+## **Summary of Results**
+
+### **Dataset Overview**
+- **5,000 observations** from 500 firms over 10 years (2010-2019)
+- **Balanced panel** (10 observations per firm)
+- All variables are continuous and centered around zero
+
+### **Key Findings**
+
+#### **Preferred Model: Two-Way Fixed Effects**
+The two-way fixed effects model controls for both:
+1. **Firm-specific heterogeneity** (e.g., management quality, firm culture)
+2. **Time-specific shocks** (e.g., macroeconomic conditions, regulatory changes)
+
+#### **Coefficient Estimates**
+
+| Variable | Coefficient | Std Error | t-statistic | p-value | 95% CI |
+|----------|-------------|-----------|-------------|---------|---------|
+| **X** | **0.7878*** | 0.0136 | 57.73 | <0.0001 | [0.7611, 0.8146] |
+| **Z** | **-0.2368*** | 0.0201 | -11.77 | <0.0001 | [-0.2762, -0.1974] |
+
+***p < 0.01 (highly significant)**
+
+### **Interpretation**
+
+1. **Effect of X on Y**: A one-unit increase in X leads to a **0.79-unit increase** in Y, holding Z constant and controlling for firm and time effects. This effect is **highly statistically significant** (p < 0.001).
+
+2. **Effect of Z on Y**: A one-unit increase in Z leads to a **0.24-unit decrease** in Y, also highly significant.
+
+3. **Model Fit**: 
+   - Within R² = 0.47 (47% of within-firm variation explained)
+   - Overall R² = 0.52 (52% of total variation explained)
+
+### **Comparison Across Models**
+
+Notice how the coefficient on X changes across specifications:
+- **Pooled OLS**: 1.04 (overestimated due to omitted firm effects)
+- **Fixed Effects**: 0.79 (preferred estimate)
+- **Random Effects**: 0.90 (between pooled and FE)
+
+The difference between pooled OLS and fixed effects suggests that **firm heterogeneity matters**—ignoring it leads to biased estimates. The two-way FE model provides the most conservative and robust estimate by controlling for both firm and time effects.
+
+### **Statistical Robustness**
+- Standard errors are **clustered by firm** to account for within-firm correlation over time
+- The F-test for poolability strongly rejects the pooled model (p < 0.001), confirming that fixed effects are necessary

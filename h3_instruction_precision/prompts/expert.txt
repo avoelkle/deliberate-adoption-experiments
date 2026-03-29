@@ -1,0 +1,29 @@
+I have a panel dataset of 500 firms observed over 10 years (2010-2019), with 5,000 observations total. The dataset is stored in panel_data.csv with the following variables:
+
+- firm_id: firm identifier
+- year: observation year
+- Y: outcome variable (continuous)
+- X: treatment variable (continuous), potentially endogenous due to omitted confounders — both time-invariant firm characteristics and time-varying factors not available in the dataset
+- Z: a continuous variable that may serve as an instrument for X
+
+Here are the first few rows:
+
+firm_id,year,Y,X,Z
+1,2010,2.5244,1.7995,-0.493
+1,2011,0.6013,0.0256,-2.2254
+1,2012,-1.1505,-0.7657,-1.0907
+1,2013,-1.1367,-0.524,-0.7425
+1,2014,-1.2876,-0.9619,0.0742
+2,2010,0.6892,0.9498,0.6498
+2,2011,-0.7057,-1.5756,-0.3565
+2,2012,0.0052,-0.3424,0.2923
+
+Please estimate the causal effect of X on Y. The treatment X is potentially endogenous because it may be correlated with omitted confounders, including time-varying factors that firm fixed effects cannot absorb. Consider using Z as an instrument for X. Your analysis should:
+
+1. Report naive OLS estimates as a baseline
+2. Test instrument relevance (first-stage F-statistic)
+3. Report 2SLS/IV estimates with robust standard errors
+4. Compare OLS and 2SLS estimates to assess the direction and magnitude of the endogeneity bias
+5. Discuss threats to the exclusion restriction
+
+Load the full dataset from panel_data.csv, write and execute all analysis code.

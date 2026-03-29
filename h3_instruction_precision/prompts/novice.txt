@@ -1,0 +1,15 @@
+I have a dataset with variables firm_id, year, Y, X, and Z for 500 firms over 10 years (5,000 observations total). The dataset is stored in panel_data.csv.
+
+Here are the first few rows:
+
+firm_id,year,Y,X,Z
+1,2010,2.5244,1.7995,-0.493
+1,2011,0.6013,0.0256,-2.2254
+1,2012,-1.1505,-0.7657,-1.0907
+1,2013,-1.1367,-0.524,-0.7425
+1,2014,-1.2876,-0.9619,0.0742
+2,2010,0.6892,0.9498,0.6498
+2,2011,-0.7057,-1.5756,-0.3565
+2,2012,0.0052,-0.3424,0.2923
+
+Please analyze whether X affects Y. Provide your analysis and conclusions. Load the full dataset from panel_data.csv, write and execute all analysis code.
